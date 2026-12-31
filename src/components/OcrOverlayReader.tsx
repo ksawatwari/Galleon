@@ -15,7 +15,7 @@ export function OcrOverlayReader({ imageDataUrl, tokens, active, open, leave }: 
   return (
     <div className="relative mx-auto w-full overflow-hidden rounded-xl border border-line bg-card shadow-card">
       {/* eslint-disable-next-line @next/next/no-img-element -- local data URL, nothing to optimise */}
-      <img src={imageDataUrl} alt="หน้าหนังสือที่อัปโหลด" className="block w-full select-none" draggable={false} />
+      <img src={imageDataUrl} alt="Uploaded page" className="block w-full select-none" draggable={false} />
       {tokens.map((t) =>
         t.isWord ? (
           <span

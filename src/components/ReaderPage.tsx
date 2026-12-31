@@ -44,15 +44,15 @@ export function ReaderPage({ record, page, nextSentences }: Props) {
         {gloss.status === "loading" && (
           <>
             <span className="size-2 animate-pulse rounded-full bg-crimson" />
-            กำลังแปลทั้งหน้าไว้ล่วงหน้า ชี้คำได้เลย
+            Translating this page. You can start hovering.
           </>
         )}
-        {gloss.status === "ready" && "แปลหน้านี้ครบแล้ว ชี้ได้ทันที"}
+        {gloss.status === "ready" && "Page ready. Hover any word."}
         {gloss.status === "error" && gloss.errorCode && (
           <>
             {errorMessage(gloss.errorCode)}
             <button type="button" onClick={gloss.retry} className="text-crimson underline">
-              ลองใหม่
+              Retry
             </button>
           </>
         )}
@@ -71,7 +71,7 @@ export function ReaderPage({ record, page, nextSentences }: Props) {
       ) : page.ocrTokens?.length ? (
         <OcrOverlayReader imageDataUrl={page.imageDataUrl ?? ""} tokens={page.ocrTokens} active={a} open={hover.open} leave={hover.leave} />
       ) : (
-        <p className="text-center text-muted">ไม่พบตัวอักษรภาษาอังกฤษในหน้านี้</p>
+        <p className="text-center text-muted">No English text found on this page</p>
       )}
       <WordTooltip
         active={a}

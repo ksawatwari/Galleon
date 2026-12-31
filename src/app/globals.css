@@ -22,7 +22,7 @@
 
 @theme inline {
   --font-sans: var(--font-en-inter), var(--font-anuphan), system-ui, sans-serif;
-  --font-hand: var(--font-sriracha), cursive;
+  --font-display: var(--font-fraunces), var(--font-anuphan), serif;
   --font-reading: var(--font-en-reading), var(--font-anuphan), serif;
 }
 

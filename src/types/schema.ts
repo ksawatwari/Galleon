@@ -1,6 +1,7 @@
 export type EnglishFontKey = 'inter' | 'jakarta' | 'lora' | 'newsreader';
 
 export type EraTonePreset =
+  | 'general'                      // any kind of writing (default)
   | '19th_century_russian_classic' // วรรณกรรมคลาสสิกรัสเซีย ศตวรรษที่ 19 (เช่น Dostoevsky)
   | 'victorian_classic'            // วรรณกรรมวิกตอเรียน / อังกฤษยุคเก่า
   | 'modern_fiction'               // นิยายสมัยใหม่

@@ -69,9 +69,9 @@ export function WordTooltip({ active, saved, onSave, onDeep, onClose, onEnter, o
   if (!active) return null;
   const r = active.result;
   const notes: [string, string | null | undefined][] = [
-    ["สรรพนามและน้ำเสียง", r?.pronounNuance],
-    ["ยุคสมัย", r?.eraNote],
-    ["ภาษาปัจจุบัน", r?.modernEquivalent],
+    ["Pronoun and tone", r?.pronounNuance],
+    ["Usage note", r?.eraNote],
+    ["Plain modern English", r?.modernEquivalent],
   ];
 
   return createPortal(
@@ -84,7 +84,7 @@ export function WordTooltip({ active, saved, onSave, onDeep, onClose, onEnter, o
       className="pop fixed z-50 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-card p-4 text-ink shadow-float"
     >
       {active.status === "loading" && (
-        <div aria-label="กำลังแปล" className="space-y-2.5">
+        <div aria-label="Translating" className="space-y-2.5">
           <div className="h-3 w-24 animate-pulse rounded bg-cream" />
           <div className="h-5 w-40 animate-pulse rounded bg-tint" />
           <div className="h-3 w-full animate-pulse rounded bg-cream" />
@@ -96,19 +96,19 @@ export function WordTooltip({ active, saved, onSave, onDeep, onClose, onEnter, o
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="font-reading text-sm text-muted">{r.targetCluster}</p>
-              <p className="mt-0.5 text-xl font-semibold leading-snug text-crimson-deep">{r.contextualTranslation}</p>
+              <p lang="th" className="mt-0.5 text-xl font-semibold leading-snug text-crimson-deep">{r.contextualTranslation}</p>
             </div>
-            <button type="button" onClick={onClose} aria-label="ปิด" className="-m-1 p-1 text-caption hover:text-ink">
+            <button type="button" onClick={onClose} aria-label="Close" className="-m-1 p-1 text-caption hover:text-ink">
               <X size={16} strokeWidth={1.6} />
             </button>
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
             {r.grammarRole && <span className="rounded-full bg-cream px-2 py-0.5 text-muted">{r.grammarRole}</span>}
-            {r.cannotTranslateAlone && <span className="rounded-full bg-tint px-2 py-0.5 text-crimson-deep">ต้องแปลทั้งวลี</span>}
+            {r.cannotTranslateAlone && <span className="rounded-full bg-tint px-2 py-0.5 text-crimson-deep">Translate as a phrase</span>}
           </div>
           {r.literalTrap && (
             <p className="mt-3 flex gap-2 rounded-xl bg-tint p-2.5 text-sm leading-relaxed text-crimson-deep">
-              <TriangleAlert size={16} strokeWidth={1.7} className="mt-0.5 shrink-0" aria-label="ระวังแปลตรงตัว" />
+              <TriangleAlert size={16} strokeWidth={1.7} className="mt-0.5 shrink-0" aria-label="Literal translation warning" />
               {r.literalTrap}
             </p>
           )}
@@ -132,7 +132,7 @@ export function WordTooltip({ active, saved, onSave, onDeep, onClose, onEnter, o
               className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-crimson px-3 py-2 text-sm font-medium text-card transition-colors hover:bg-crimson-hover disabled:bg-cream disabled:text-muted"
             >
               {saved ? <BookmarkCheck size={16} strokeWidth={1.7} /> : <Bookmark size={16} strokeWidth={1.7} />}
-              {saved ? "อยู่ในคลังแล้ว" : "บันทึกเข้าคลังศัพท์"}
+              {saved ? "Saved" : "Save word"}
             </button>
             {onDeep && (
               <button
@@ -142,7 +142,7 @@ export function WordTooltip({ active, saved, onSave, onDeep, onClose, onEnter, o
                 className="flex items-center gap-1.5 rounded-xl border border-line px-3 py-2 text-sm text-muted hover:bg-cream disabled:animate-pulse"
               >
                 <Sparkles size={15} strokeWidth={1.6} />
-                วิเคราะห์ลึก
+                Deep analysis
               </button>
             )}
           </div>

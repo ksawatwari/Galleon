@@ -19,7 +19,7 @@ export function UploadZone({ shelf, error, onFile, onSample, onOpen, onRemove }:
   const [over, setOver] = useState(false);
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-center font-hand text-3xl">วันนี้อ่านเล่มไหนดี</h1>
+      <h1 className="text-center font-display text-3xl font-semibold">What are you reading today?</h1>
       <label
         onDragOver={(e) => {
           e.preventDefault();
@@ -37,8 +37,8 @@ export function UploadZone({ shelf, error, onFile, onSample, onOpen, onRemove }:
         }`}
       >
         <FileUp size={32} strokeWidth={1.5} className="text-crimson" aria-hidden />
-        <span className="mt-3 font-semibold">ลากไฟล์มาวาง หรือกดเพื่อเลือก</span>
-        <span className="mt-1 text-sm text-caption">PDF, PNG, JPG, WEBP · ไฟล์อยู่ในเครื่องคุณ ส่งไปแปลเฉพาะข้อความ</span>
+        <span className="mt-3 font-semibold">Drop a file here, or click to choose</span>
+        <span className="mt-1 text-sm text-caption">PDF, PNG, JPG, WEBP · Your file stays on this device; only text is sent for translation</span>
         <input
           type="file"
           accept={ACCEPT}
@@ -61,21 +61,21 @@ export function UploadZone({ shelf, error, onFile, onSample, onOpen, onRemove }:
         className="mx-auto mt-5 flex items-center gap-2 rounded-full border border-crimson bg-card px-5 py-2.5 text-sm font-medium text-crimson hover:bg-tint"
       >
         <BookOpen size={16} strokeWidth={1.6} />
-        เปิดบทตัวอย่าง (The Brothers Karamazov)
+        Open a sample text
       </button>
       {shelf.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-sm font-semibold text-muted">ชั้นหนังสือของคุณ</h2>
+          <h2 className="text-sm font-semibold text-muted">Recent files</h2>
           <ul className="mt-2 divide-y divide-line rounded-2xl border border-line bg-card">
             {shelf.map((d) => (
               <li key={d.id} className="flex items-center gap-2 p-3">
                 <button type="button" onClick={() => onOpen(d)} className="min-w-0 flex-1 text-left hover:text-crimson">
                   <span className="block truncate font-medium">{d.title}</span>
                   <span className="text-xs text-caption">
-                    อ่านต่อหน้า {d.lastReadPage} จาก {d.totalPages}
+                    Continue on page {d.lastReadPage} of {d.totalPages}
                   </span>
                 </button>
-                <button type="button" onClick={() => onRemove(d)} aria-label={`ลบ ${d.title}`} className="p-2 text-caption hover:text-crimson">
+                <button type="button" onClick={() => onRemove(d)} aria-label={`Delete ${d.title}`} className="p-2 text-caption hover:text-crimson">
                   <Trash2 size={16} strokeWidth={1.6} />
                 </button>
               </li>

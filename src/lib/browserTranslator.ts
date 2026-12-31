@@ -34,13 +34,13 @@ export async function translateOnDevice(word: string): Promise<TranslationResult
       targetCluster: word,
       isIdiomOrPhrase: false,
       cannotTranslateAlone: false,
-      grammarRole: "แปลพื้นฐานในเครื่อง",
+      grammarRole: "Basic on-device translation",
       contextualTranslation: await translator.translate(word),
       literalTrap: null,
       pronounNuance: null,
       eraNote: null,
       modernEquivalent: null,
-      contextBreakdown: "แปลคำเดี่ยวโดยไม่ดูบริบท เพราะโควต้า AI ออนไลน์ใช้ไม่ได้ชั่วคราว",
+      contextBreakdown: "Single-word translation without context, because online AI is unavailable right now.",
     };
   } catch {
     return null;

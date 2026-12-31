@@ -16,7 +16,7 @@ export function InteractiveDemoCard() {
   const { items, save } = useVocabStore();
   const hover = useHoverTranslate({
     ...demoText,
-    eraPreset: "19th_century_russian_classic",
+    eraPreset: "general",
     bookTitle: DEMO_TITLE,
     delayMs: prefs.hoverDelayMs,
     lookup,
@@ -26,14 +26,14 @@ export function InteractiveDemoCard() {
   const saved = Boolean(a?.result && items.some((v) => v.id === vocabId(a.result!.targetCluster, a.sentence)));
 
   return (
-    <section aria-label="ทดลองชี้แปล" className="rounded-3xl border border-line bg-cream p-2 sm:p-3">
+    <section aria-label="Try hover translation" className="rounded-3xl border border-line bg-cream p-2 sm:p-3">
       <div className="rounded-2xl border border-line bg-card p-5 shadow-card sm:p-10">
         <div className="mb-6 flex flex-col gap-3 border-b border-line pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p lang="en" className="font-reading text-base font-medium">
+            <p lang="en" className="font-display text-lg font-semibold">
               {DEMO_TITLE}
             </p>
-            <p className="text-xs text-caption">ลองชี้หรือแตะคำที่มีเส้นประสีแดง</p>
+            <p className="text-xs text-caption">Hover or tap the underlined words</p>
           </div>
           <FontSwitcher />
         </div>
@@ -50,7 +50,7 @@ export function InteractiveDemoCard() {
       <WordTooltip
         active={a}
         saved={saved}
-        onSave={() => a?.result && void save(toVocabItem(a.result, a.sentence, DEMO_TITLE, "19th_century_russian_classic"))}
+        onSave={() => a?.result && void save(toVocabItem(a.result, a.sentence, DEMO_TITLE, "general"))}
         onClose={hover.close}
         onEnter={hover.keepOpen}
         onLeave={hover.leave}

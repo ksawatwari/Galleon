@@ -3,9 +3,9 @@ import { InteractiveDemoCard } from "@/components/InteractiveDemoCard";
 import { LandingHero } from "@/components/LandingHero";
 
 const FEATURES = [
-  { icon: FileText, title: "PDF และหน้าสแกน", body: "ดึงข้อความจาก PDF หรืออ่านรูปถ่ายด้วย OCR แล้ววางจุดชี้ตรงคำบนภาพจริง" },
-  { icon: Feather, title: "แปลตามบริบทและยุค", body: "จับสำนวนทั้งวลี เตือนคำที่แปลตรงตัวแล้วผิด และเลือกสรรพนามไทยให้เข้ากับตัวละคร" },
-  { icon: BookMarked, title: "คลังศัพท์จากเล่มของคุณ", body: "เก็บคำพร้อมประโยคต้นฉบับ ค้นและกรองตามหนังสือหรือยุคสมัยได้" },
+  { icon: FileText, title: "PDFs and photos", body: "Extract text from PDFs, or read scans and photos with OCR and hover right on the image." },
+  { icon: Feather, title: "Context-aware", body: "Whole phrases are translated together, with warnings where a literal reading would mislead." },
+  { icon: BookMarked, title: "Your vocabulary", body: "Save words with their original sentence, then search, filter or export them." },
 ];
 
 export default function Home() {
@@ -17,7 +17,7 @@ export default function Home() {
         {FEATURES.map(({ icon: Icon, title, body }) => (
           <article key={title} className="rounded-2xl border border-line bg-card p-5">
             <Icon size={22} strokeWidth={1.5} className="text-crimson" aria-hidden />
-            <h2 className="mt-3 font-semibold">{title}</h2>
+            <h2 className="mt-3 font-display text-xl font-semibold">{title}</h2>
             <p className="mt-1.5 text-sm leading-7 text-muted">{body}</p>
           </article>
         ))}

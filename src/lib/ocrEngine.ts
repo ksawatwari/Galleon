@@ -39,7 +39,7 @@ const imageSize = (src: string) =>
   new Promise<{ width: number; height: number }>((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
-    img.onerror = () => reject(new Error("อ่านรูปภาพไม่ได้"));
+    img.onerror = () => reject(new Error("Could not read the image"));
     img.src = src;
   });
 

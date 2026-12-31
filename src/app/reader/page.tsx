@@ -56,7 +56,7 @@ export default function Reader() {
           <p role="alert" className="rounded-xl bg-tint p-4 text-center text-sm text-crimson-deep">
             {error}{" "}
             <button type="button" className="underline" onClick={() => void book.show(record.lastReadPage)}>
-              ลองใหม่
+              Retry
             </button>
           </p>
         )}

@@ -1,10 +1,11 @@
 import type { EraTonePreset } from "@/types/schema";
 
 export const ERA_LABELS: Record<EraTonePreset, string> = {
-  "19th_century_russian_classic": "คลาสสิกรัสเซีย ศต.19",
-  victorian_classic: "วิกตอเรียน / อังกฤษเก่า",
-  modern_fiction: "นิยายสมัยใหม่",
-  philosophy_academic: "ปรัชญา / วิชาการ",
-  casual_contemporary: "ภาษาพูดร่วมสมัย",
-  custom: "กำหนดบริบทเอง",
+  general: "General (auto)",
+  modern_fiction: "Modern fiction",
+  casual_contemporary: "Casual and conversational",
+  philosophy_academic: "Academic and technical",
+  victorian_classic: "Victorian and older English",
+  "19th_century_russian_classic": "19th-century Russian classics",
+  custom: "Custom context",
 };

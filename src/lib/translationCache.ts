@@ -5,7 +5,7 @@ import type { GlossEntry } from "@/types/engine";
 
 const KEY = "literary_hover_cache_v1";
 const CAP = 500;
-export const PROMPT_VERSION = "p1";
+export const PROMPT_VERSION = "p2";
 
 /** 53-bit string hash (cyrb53): deterministic and collision-safe enough for a cache key. */
 export function hash(input: string): string {

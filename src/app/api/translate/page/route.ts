@@ -11,7 +11,7 @@ export const maxDuration = 60;
 const body = z
   .object({
     sentences: z.array(z.object({ i: z.number().int().min(0), text: z.string().min(1).max(3000) })).min(1).max(120),
-    eraPreset: z.enum(["19th_century_russian_classic", "victorian_classic", "modern_fiction", "philosophy_academic", "casual_contemporary", "custom"]),
+    eraPreset: z.enum(["general", "19th_century_russian_classic", "victorian_classic", "modern_fiction", "philosophy_academic", "casual_contemporary", "custom"]),
     customEraNote: z.string().max(500).optional(),
     bookTitle: z.string().max(200).optional(),
   })

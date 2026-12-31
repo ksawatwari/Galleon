@@ -11,7 +11,7 @@ const body = z.object({
   hoveredWord: z.string().min(1).max(100),
   sentence: z.string().min(1).max(2000),
   surroundingParagraph: z.string().max(4000),
-  eraPreset: z.enum(["19th_century_russian_classic", "victorian_classic", "modern_fiction", "philosophy_academic", "casual_contemporary", "custom"]),
+  eraPreset: z.enum(["general", "19th_century_russian_classic", "victorian_classic", "modern_fiction", "philosophy_academic", "casual_contemporary", "custom"]),
   customEraNote: z.string().max(500).optional(),
   bookTitle: z.string().max(200).optional(),
   deep: z.boolean().optional(),

@@ -37,14 +37,14 @@ interface Options {
 }
 
 const MESSAGES: Record<ApiErrorCode, string> = {
-  quota: "โควต้า AI ฟรีเต็มชั่วคราว คำที่แปลไว้แล้วยังใช้ได้ตามปกติ",
-  no_key: "ยังไม่ได้ใส่ GEMINI_API_KEY ใน Vercel (ใส่แล้วต้อง Redeploy)",
-  signin: "กด “เข้าสู่ระบบ” ด้านบนก่อนใช้การแปล",
-  forbidden: "บัญชีนี้ไม่ได้รับอนุญาต ตรวจ ALLOWED_EMAILS ใน Vercel",
-  setup: "ยังตั้งค่าไม่ครบ: ใส่ ALLOWED_EMAILS และค่า Firebase ใน Vercel แล้ว Redeploy",
-  rate_limited: "ชี้เร็วเกินไป รอสักครู่แล้วลองใหม่",
-  bad_request: "ส่งข้อความนี้ไปแปลไม่ได้",
-  upstream: "แปลไม่สำเร็จ ลองชี้อีกครั้ง",
+  quota: "The free AI quota is used up for now. Words already translated still work.",
+  no_key: "GEMINI_API_KEY is missing in Vercel. Add it, then redeploy.",
+  signin: "Sign in (top right) to use translation.",
+  forbidden: "This account is not allowed. Check ALLOWED_EMAILS in Vercel.",
+  setup: "Setup incomplete: add ALLOWED_EMAILS and the Firebase values in Vercel, then redeploy.",
+  rate_limited: "Too many requests. Wait a moment and try again.",
+  bad_request: "This text cannot be translated.",
+  upstream: "Translation failed. Hover again to retry.",
 };
 
 export const errorMessage = (code: ApiErrorCode) => MESSAGES[code];
@@ -104,7 +104,7 @@ export function useHoverTranslate(o: Options) {
       const local = await translateOnDevice(token.cleanWord);
       if (request.current !== controller) return;
       if (local) return show(local);
-      return setActive({ ...base, status: "error", message: "เดโมนี้แปลไว้ล่วงหน้าเฉพาะคำที่มีเส้นประ เปิดบทตัวอย่างเพื่อชี้ได้ทุกคำ" });
+      return setActive({ ...base, status: "error", message: "This demo covers underlined words only. Open the sample text to hover any word." });
     }
     try {
       bumpUsage();

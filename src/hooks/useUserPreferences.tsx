@@ -15,7 +15,7 @@ const DEFAULTS: UserPreferences = {
   defaultEnFont: "inter",
   readerFontSizePx: 19,
   readerLineHeight: 1.85,
-  defaultEraPreset: "19th_century_russian_classic",
+  defaultEraPreset: "general",
   hoverDelayMs: 220,
   updatedAt: 0,
 };

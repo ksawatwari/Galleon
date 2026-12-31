@@ -30,7 +30,7 @@ export function VocabCard({ item, onDelete }: { item: SavedVocabItem; onDelete: 
           </h2>
           <p className="text-lg text-crimson-deep">{item.contextualTranslation}</p>
         </div>
-        <button type="button" onClick={onDelete} aria-label={`ลบ ${item.targetCluster}`} className="p-1.5 text-caption hover:text-crimson">
+        <button type="button" onClick={onDelete} aria-label={`Delete ${item.targetCluster}`} className="p-1.5 text-caption hover:text-crimson">
           <Trash2 size={16} strokeWidth={1.6} />
         </button>
       </div>

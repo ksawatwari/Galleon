@@ -58,7 +58,7 @@ export function useBook() {
         let paragraphs: string[] = [];
         if (src.kind === "sample") paragraphs = SAMPLE_PARAGRAPHS;
         if (src.kind === "pdf") {
-          setProgress({ label: "กำลังเปิดหน้า", ratio: 0.2 });
+          setProgress({ label: "Opening page", ratio: 0.2 });
           paragraphs = await extractParagraphs(src.pdf, number);
         }
         const isText = src.kind === "sample" || paragraphs.join("").length >= 30;
@@ -69,8 +69,8 @@ export function useBook() {
           else {
             const image = src.kind === "image" ? src.url : src.kind === "pdf" ? await renderPageImage(src.pdf, number) : "";
             if (stale()) return;
-            setProgress({ label: "กำลังอ่านตัวอักษรจากภาพ", ratio: 0 });
-            const ocr = await recognize(image, (ratio) => !stale() && setProgress({ label: "กำลังอ่านตัวอักษรจากภาพ", ratio }));
+            setProgress({ label: "Reading text from the image", ratio: 0 });
+            const ocr = await recognize(image, (ratio) => !stale() && setProgress({ label: "Reading text from the image", ratio }));
             result = { pageNumber: number, mode: "ocr-image", sentences: ocr.sentences, ocrTokens: ocr.tokens, imageDataUrl: image };
             ocrPages.current.set(number, result);
           }
@@ -85,7 +85,7 @@ export function useBook() {
         }
       } catch (err) {
         console.error(err);
-        if (!stale()) setError("เปิดหน้านี้ไม่สำเร็จ ลองอีกครั้ง (OCR ครั้งแรกต้องต่ออินเทอร์เน็ตเพื่อโหลดชุดภาษา)");
+        if (!stale()) setError("Could not open this page. Try again (the first OCR run needs an internet connection).");
       } finally {
         if (!stale()) setProgress(null);
       }
@@ -96,7 +96,7 @@ export function useBook() {
   const load = useCallback(
     async (file: Blob, name: string, era: EraTonePreset, existing?: DocumentRecord) => {
       setError(null);
-      setProgress({ label: "กำลังเปิดไฟล์", ratio: 0.1 });
+      setProgress({ label: "Opening file", ratio: 0.1 });
       try {
         const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(name);
         if (!isPdf && !/^image\/(png|jpe?g|webp)$/.test(file.type)) throw new Error("unsupported");
@@ -129,7 +129,7 @@ export function useBook() {
         console.error(err);
         source.current = null;
         setProgress(null);
-        setError("เปิดไฟล์นี้ไม่ได้ รองรับ PDF (ที่ไม่ติดรหัสผ่าน), PNG, JPG และ WEBP");
+        setError("Could not open this file. Supported: PDF (without a password), PNG, JPG and WEBP.");
       }
     },
     [commit, show, refreshShelf],
@@ -141,9 +141,8 @@ export function useBook() {
     recordRef.current = {
       id: "sample",
       title: DEMO_TITLE,
-      author: "Fyodor Dostoevsky",
       fileType: "pdf-text",
-      eraPreset: "19th_century_russian_classic",
+      eraPreset: "general",
       totalPages: 1,
       lastReadPage: 1,
       createdAt: now,
@@ -155,7 +154,7 @@ export function useBook() {
   const openSaved = useCallback(
     async (doc: DocumentRecord) => {
       const file = await idbGet<Blob>("files", doc.id);
-      if (!file) return setError("ไม่พบไฟล์ในเครื่องนี้ กรุณาอัปโหลดไฟล์เดิมอีกครั้ง");
+      if (!file) return setError("This file is not on this device. Please upload it again.");
       const name = file instanceof File ? file.name : doc.fileType === "image" ? doc.title : `${doc.title}.pdf`;
       await load(file, name, doc.eraPreset, doc);
     },

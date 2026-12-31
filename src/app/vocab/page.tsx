@@ -41,27 +41,27 @@ export default function Vocab() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-hand text-3xl">คลังคำศัพท์ของฉัน</h1>
-      <p className="mt-1 text-sm text-caption">{items.length} รายการ</p>
+      <h1 className="font-display text-3xl font-semibold">My vocabulary</h1>
+      <p className="mt-1 text-sm text-caption">Saved items: {items.length}</p>
       <label className="mt-6 flex items-center gap-2 rounded-full border border-line bg-card px-4 py-3 focus-within:border-crimson">
         <Search size={17} strokeWidth={1.6} className="text-caption" aria-hidden />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ค้นคำ คำแปล หรือประโยค" className="w-full bg-transparent outline-none" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search words, translations or sentences" className="w-full bg-transparent outline-none" />
       </label>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" className={chip(!phrasesOnly)} onClick={() => setPhrasesOnly(false)}>
-          ทั้งหมด
+          All
         </button>
         <button type="button" className={chip(phrasesOnly)} onClick={() => setPhrasesOnly(true)}>
-          สำนวนและวลี
+          Idioms and phrases
         </button>
-        <select aria-label="กรองตามหนังสือ" value={book} onChange={(e) => setBook(e.target.value)} className={select}>
-          <option value="">ทุกเล่ม</option>
+        <select aria-label="Filter by source" value={book} onChange={(e) => setBook(e.target.value)} className={select}>
+          <option value="">All sources</option>
           {[...new Set(items.map((v) => v.bookTitle))].map((t) => (
             <option key={t}>{t}</option>
           ))}
         </select>
-        <select aria-label="กรองตามยุค" value={era} onChange={(e) => setEra(e.target.value)} className={select}>
-          <option value="">ทุกยุค</option>
+        <select aria-label="Filter by style" value={era} onChange={(e) => setEra(e.target.value)} className={select}>
+          <option value="">All styles</option>
           {Object.entries(ERA_LABELS).map(([v, l]) => (
             <option key={v} value={v}>
               {l}
@@ -70,18 +70,18 @@ export default function Vocab() {
         </select>
         {shown.length > 0 && (
           <button type="button" onClick={() => exportAnki(shown)} className={`${chip(false)} flex items-center gap-1.5`}>
-            <Download size={15} strokeWidth={1.6} /> ส่งออกไป Anki
+            <Download size={15} strokeWidth={1.6} /> Export to Anki
           </button>
         )}
       </div>
       {loading ? (
-        <p className="mt-12 text-center text-caption">กำลังโหลด…</p>
+        <p className="mt-12 text-center text-caption">Loading…</p>
       ) : shown.length === 0 ? (
         <div className="mt-12 text-center text-muted">
-          <p>{items.length ? "ไม่พบคำที่ตรงกับตัวกรอง" : "ยังไม่มีคำที่บันทึกไว้"}</p>
+          <p>{items.length ? "Nothing matches these filters" : "No saved words yet"}</p>
           {!items.length && (
             <Link href="/reader" className="mt-3 inline-block text-crimson underline">
-              ไปห้องอ่าน
+              Go to the reader
             </Link>
           )}
         </div>
