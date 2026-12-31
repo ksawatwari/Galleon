@@ -4,9 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { LogIn, LogOut } from "lucide-react";
 import { firebaseEnabled, logOut, signIn, watchUser } from "@/lib/firebase";
 
+/** Turns a Firebase error code into the thing the site owner has to fix. */
+function explain(code: string): string {
+  const host = window.location.hostname;
+  if (code === "auth/unauthorized-domain") return `เพิ่ม ${host} ใน Firebase > Authentication > Settings > Authorized domains`;
+  if (code === "auth/popup-blocked") return "เบราว์เซอร์บล็อกป๊อปอัป กดอนุญาตที่ช่องที่อยู่เว็บแล้วลองใหม่";
+  if (code === "auth/operation-not-allowed" || code === "auth/configuration-not-found")
+    return "เปิด Google ใน Firebase > Authentication > Sign-in method (ตรวจว่าเป็นโปรเจกต์เดียวกับค่าใน Vercel)";
+  if (code.startsWith("auth/api-key") || code === "auth/invalid-api-key")
+    return "ค่า NEXT_PUBLIC_FIREBASE_API_KEY ใน Vercel ไม่ถูกต้อง แก้แล้วกด Redeploy";
+  if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request")
+    return "หน้าต่างล็อกอินปิดไปก่อน ลองใหม่ ถ้าปิดเองทันทีให้ตรวจค่า AUTH_DOMAIN ใน Vercel";
+  return "ตรวจค่า Firebase ใน Vercel แล้วกด Redeploy";
+}
+
 export function AuthButton() {
   const [email, setEmail] = useState<string | null | undefined>(undefined);
-  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const first = useRef<string | null | undefined>(undefined);
 
   useEffect(
@@ -23,15 +37,34 @@ export function AuthButton() {
 
   if (!firebaseEnabled || email === undefined) return null;
   const Icon = email ? LogOut : LogIn;
+  const toggle = () => {
+    setError(null);
+    void (email ? logOut() : signIn()).catch((err: unknown) => {
+      console.error(err);
+      setError((err as { code?: string }).code ?? "unknown");
+    });
+  };
+
   return (
-    <button
-      type="button"
-      title={email ?? "เข้าสู่ระบบด้วย Google"}
-      onClick={() => void (email ? logOut() : signIn()).catch(() => setFailed(true))}
-      className="flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-2 text-sm text-muted hover:bg-cream"
-    >
-      <Icon size={15} strokeWidth={1.6} aria-hidden />
-      <span className={email ? "sr-only" : undefined}>{email ? "ออกจากระบบ" : failed ? "ลองอีกครั้ง" : "เข้าสู่ระบบ"}</span>
-    </button>
+    <div className="relative">
+      <button
+        type="button"
+        title={email ?? "เข้าสู่ระบบด้วย Google"}
+        onClick={toggle}
+        className="flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-2 text-sm text-muted hover:bg-cream"
+      >
+        <Icon size={15} strokeWidth={1.6} aria-hidden />
+        <span className={email ? "sr-only" : undefined}>{email ? "ออกจากระบบ" : "เข้าสู่ระบบ"}</span>
+      </button>
+      {error && (
+        <div role="alert" className="absolute right-0 top-full z-50 mt-2 w-72 rounded-2xl border border-line bg-card p-3 text-sm shadow-float">
+          <p className="text-crimson-deep">{explain(error)}</p>
+          <p className="mt-1 break-all text-xs text-caption">{error}</p>
+          <button type="button" onClick={() => setError(null)} className="mt-2 text-xs text-muted underline">
+            ปิด
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
