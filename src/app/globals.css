@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial; /* removes every default colour, including pure black */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: #faf6f0;
+  --color-card: #ffffff;
+  --color-cream: #f4ede2;
+  --color-line: #eae2d6;
+  --color-crimson: #b91c1c;
+  --color-crimson-hover: #991b1b;
+  --color-crimson-deep: #7f1d1d;
+  --color-tint: #fde8e8;
+  --color-ink: #3b312e;
+  --color-muted: #6e615b;
+  --color-caption: #948780;
+  --shadow-card: 0 1px 2px rgb(59 49 46 / 0.04), 0 8px 24px -12px rgb(59 49 46 / 0.12);
+  --shadow-float: 0 2px 6px rgb(59 49 46 / 0.06), 0 18px 48px -16px rgb(59 49 46 / 0.26);
+  --shadow-cta: 0 8px 20px -8px rgb(185 28 28 / 0.5);
+}
+
+@theme inline {
+  --font-sans: var(--font-en-inter), var(--font-anuphan), system-ui, sans-serif;
+  --font-hand: var(--font-sriracha), cursive;
+  --font-reading: var(--font-en-reading), var(--font-anuphan), serif;
+}
+
+:root {
+  --font-en-reading: var(--font-en-inter);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-tint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-crimson);
+  outline-offset: 2px;
+}
+
+/* Hover-cluster highlight. Only colours change, so text never reflows. */
+.w {
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  padding-block: 1px;
+  transition: background-color 150ms, border-color 150ms;
+  -webkit-tap-highlight-color: transparent;
+}
+.w-hint {
+  border-bottom: 2px dotted rgb(185 28 28 / 0.35);
+}
+.w-on {
+  background: var(--color-tint);
+  border-bottom: 2px solid var(--color-crimson);
+}
+.w-first { border-top-left-radius: 0.375rem; border-bottom-left-radius: 0.375rem; }
+.w-last { border-top-right-radius: 0.375rem; border-bottom-right-radius: 0.375rem; }
+.w-loading {
+  border-bottom: 2px solid var(--color-crimson);
+  animation: ink-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes ink-pulse {
+  from { background: transparent; }
+  to { background: var(--color-tint); }
+}
+.pop {
+  animation: pop 140ms ease-out;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
